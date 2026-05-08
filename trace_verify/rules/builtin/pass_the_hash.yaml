@@ -1,0 +1,19 @@
+name: pass_the_hash
+description: Detect potential pass-the-hash attacks via NTLM authentication anomalies
+mitre_id: T1550
+confidence: medium
+sources:
+  - evtx
+triggers:
+  - pattern: "logon_success"
+    field: event_type
+  - pattern: "logon_failure"
+    field: event_type
+aggregation:
+  group_by: src_ip
+  threshold: 3
+  time_window: 60
+suppression: []
+response:
+  - tag: pass_the_hash
+  - set_severity: high

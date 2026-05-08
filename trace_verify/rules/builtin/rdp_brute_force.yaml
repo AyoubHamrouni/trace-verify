@@ -1,0 +1,25 @@
+name: rdp_brute_force
+description: Detect RDP brute force via multiple failed logon attempts from a single source IP
+mitre_id: T1110
+confidence: high
+sources:
+  - evtx
+  - syslog
+triggers:
+  - pattern: "logon_failure"
+    field: event_type
+  - pattern: "rdp"
+    field: raw
+  - pattern: "xrdp"
+    field: raw
+aggregation:
+  group_by: src_ip
+  threshold: 5
+  time_window: 300
+suppression:
+  - pattern: "logon_success"
+    field: event_type
+    condition: count < 5
+response:
+  - tag: rdp_brute_force
+  - set_severity: medium

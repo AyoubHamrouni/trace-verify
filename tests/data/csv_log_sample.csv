@@ -1,0 +1,4 @@
+timestamp,src_ip,dst_ip,event_type,user,protocol
+2026-05-15 08:10:00,192.168.1.1,10.0.0.1,connection,alice,TCP
+2026-05-15 08:11:00,192.168.1.2,10.0.0.2,login_failure,bob,SSH
+2026-05-15 08:12:00,192.168.1.3,10.0.0.3,dns_query,,UDP

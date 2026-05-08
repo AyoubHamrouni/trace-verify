@@ -1,0 +1,16 @@
+name: cic_ssh_brute_force
+description: Detect SSH brute force from CIC-IDS-2017 labeled traffic
+mitre_id: T1110
+confidence: high
+sources:
+  - cic_ids
+triggers:
+  - event_type: attack:ssh-patator
+aggregation:
+  group_by: src_ip
+  threshold: 3
+  time_window: 60
+suppression: []
+response:
+  - tag: cic_attack_ssh_brute_force
+  - set_severity: medium

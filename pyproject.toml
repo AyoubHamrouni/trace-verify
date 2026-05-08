@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trace-verify"
+version = "0.1.0"
+description = "Forensic Evidence Correlation Assistant for SOC analysts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "trace-verify contributors"}]
+keywords = ["forensic", "soc", "triage", "correlation", "security", "dfir"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: System :: Logging",
+]
+dependencies = ["pyyaml>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/anomalyco/trace-verify"
+Repository = "https://github.com/anomalyco/trace-verify"
+BugTracker = "https://github.com/anomalyco/trace-verify/issues"
+
+[project.optional-dependencies]
+openai = ["openai>=1.0.0"]
+anthropic = ["anthropic>=0.30.0"]
+gemini = ["google-generativeai>=0.8.0"]
+evtx = ["python-evtx>=0.2.0"]
+elastic = ["elasticsearch>=8.0.0"]
+splunk = ["splunk-sdk>=2.0.0"]
+wazuh = ["wazuh>=4.0.0"]
+thehive = ["thehive4py>=2.0.0"]
+html = ["jinja2>=3.0.0"]
+misp = ["pymisp>=2.4.0"]
+opencti = ["pycti>=5.0.0"]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10",
+    "pre-commit>=3.0",
+]
+all = [
+    "openai>=1.0.0", "anthropic>=0.30.0", "google-generativeai>=0.8.0",
+    "python-evtx>=0.2.0", "elasticsearch>=8.0.0", "splunk-sdk>=2.0.0",
+    "thehive4py>=2.0.0", "jinja2>=3.0.0",
+    "pymisp>=2.4.0", "pycti>=5.0.0",
+]
+
+[project.scripts]
+trace-verify = "trace_verify.main:cli"
+
+[tool.setuptools.packages.find]
+include = ["trace_verify", "trace_verify.*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["trace_verify"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802", "N803", "N806"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_redundant_casts = true
+disallow_untyped_defs = false
+check_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*", "test_*"]

@@ -1,0 +1,6 @@
+{"timestamp":"2026-05-15T08:10:00.000Z","event_type":"flow","src_ip":"192.168.1.100","dest_ip":"10.0.0.1","src_port":12345,"dest_port":80,"proto":"TCP"}
+{"timestamp":"2026-05-15T08:10:01.000Z","event_type":"alert","src_ip":"192.168.1.100","dest_ip":"10.0.0.1","src_port":12345,"dest_port":80,"proto":"TCP","alert":{"action":"allowed","gid":1,"signature_id":2010935,"rev":4,"signature":"ET SCAN NMAP -sS window Mismatch","category":"Attempted Information Leak","severity":2}}
+{"timestamp":"2026-05-15T08:10:02.000Z","event_type":"dns","src_ip":"192.168.1.100","dest_ip":"8.8.8.8","dns":{"rrname":"evil.com","rrtype":"A","rdata":["1.2.3.4"]}}
+{"timestamp":"2026-05-15T08:10:03.000Z","event_type":"http","src_ip":"192.168.1.100","dest_ip":"10.0.0.1","src_port":12346,"dest_port":80,"http":{"hostname":"malware.example.com","url":"/payload.exe","http_method":"GET","status_code":200}}
+{"timestamp":"2026-05-15T08:10:04.000Z","event_type":"ssh","src_ip":"10.0.0.5","dest_ip":"192.168.1.100","ssh":{"client":{"software_version":"libssh_2.9.0"}}}
+{"timestamp":"2026-05-15T08:10:05.000Z","event_type":"tls","src_ip":"192.168.1.100","dest_ip":"10.0.0.1","tls":{"sni":"evil.com"}}

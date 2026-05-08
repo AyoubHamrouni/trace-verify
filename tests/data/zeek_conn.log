@@ -1,0 +1,4 @@
+#separator \x09
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state	local_orig	local_resp	missed_bytes	history	orig_pkts	orig_ip_bytes	resp_pkts	resp_ip_bytes	tunnel_parents
+1715760000.123456	ABC123	192.168.1.100	12345	10.0.0.1	80	tcp	tcp	10.123	500	1200	SF	-	-	0	ShADadfR	10	1000	12	1500	-
+1715760010.789012	DEF456	10.0.0.2	443	192.168.1.200	54321	tcp	-	0.5	0	0	S0	-	-	0	S	1	100	1	100	-

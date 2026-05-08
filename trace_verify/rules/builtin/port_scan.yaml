@@ -1,0 +1,22 @@
+name: port_scan
+description: Detect port scanning behavior via rapid connections to multiple ports
+mitre_id: T1046
+confidence: high
+sources:
+  - suricata
+  - zeek
+triggers:
+  - pattern: "alert"
+    field: event_type
+  - pattern: "network_connection"
+    field: event_type
+  - pattern: "scan"
+    field: raw
+aggregation:
+  group_by: src_ip
+  threshold: 20
+  time_window: 60
+suppression: []
+response:
+  - tag: port_scan
+  - set_severity: medium

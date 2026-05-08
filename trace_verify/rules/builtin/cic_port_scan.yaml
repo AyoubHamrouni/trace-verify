@@ -1,0 +1,16 @@
+name: cic_port_scan
+description: Detect port scan from CIC-IDS-2017 labeled traffic
+mitre_id: T1046
+confidence: high
+sources:
+  - cic_ids
+triggers:
+  - event_type: attack:portscan
+aggregation:
+  group_by: src_ip
+  threshold: 2
+  time_window: 60
+suppression: []
+response:
+  - tag: cic_attack_port_scan
+  - set_severity: medium

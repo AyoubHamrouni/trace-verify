@@ -1,0 +1,28 @@
+name: persistence_cron
+description: Detect suspicious cron job creation for persistence
+mitre_id: T1053
+confidence: medium
+sources:
+  - syslog
+  - audit.log
+triggers:
+  - pattern: "cron_job"
+    field: event_type
+  - pattern: "crontab"
+    field: raw
+  - pattern: "anacron"
+    field: raw
+aggregation:
+  group_by: user
+  threshold: 1
+  time_window: 60
+suppression:
+  - pattern: "anacron"
+    field: raw
+    condition: count < 2
+  - pattern: "CRON.*systemd"
+    field: raw
+    condition: count < 5
+response:
+  - tag: persistence_cron
+  - set_severity: medium

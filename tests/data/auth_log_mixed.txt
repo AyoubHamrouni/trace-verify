@@ -1,0 +1,10 @@
+May 15 08:10:01 server sshd[1200]: Accepted password for alice from 192.168.1.10 port 22 ssh2
+May 15 08:10:30 server sshd[1205]: Accepted password for bob from 192.168.1.11 port 22 ssh2
+May 15 08:11:00 server sudo: alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/bin/systemctl restart nginx
+May 15 08:11:30 server sshd[1210]: Failed password for root from 10.0.0.200 port 22 ssh2
+May 15 08:12:00 server sshd[1215]: Accepted password for alice from 192.168.1.10 port 22 ssh2
+May 15 08:12:30 server sshd[1220]: Failed password for root from 10.0.0.200 port 22 ssh2
+May 15 08:13:00 server sshd[1225]: Accepted password for bob from 192.168.1.11 port 22 ssh2
+May 15 08:13:30 server sshd[1230]: Failed password for root from 10.0.0.200 port 22 ssh2
+May 15 08:14:00 server sshd[1235]: Accepted password for alice from 192.168.1.10 port 22 ssh2
+May 15 08:14:30 server sshd[1240]: Accepted password for bob from 192.168.1.11 port 22 ssh2

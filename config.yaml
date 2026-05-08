@@ -1,0 +1,82 @@
+log_paths:
+  - /var/log/
+
+parsers:
+  auth_log: true
+  syslog: true
+  auditd: true
+  suricata: true
+  zeek: true
+  evtx: false
+  json: true
+  csv: true
+
+rules:
+  builtin: true
+  custom_dirs: []
+
+ai:
+  enabled: false
+  provider: openai
+  model: gpt-4o
+  api_key: null
+  base_url: null
+  temperature: 0.3
+  max_tokens: 2048
+
+integrations:
+  thehive:
+    enabled: false
+    url: http://thehive:9000
+    api_key: ${THEHIVE_API_KEY}
+    create_case: true
+    severity_map:
+      high: 3
+      medium: 2
+      low: 1
+  cortex:
+    enabled: false
+    url: http://cortex:9001
+    api_key: ${CORTEX_API_KEY}
+  misp:
+    enabled: false
+    url: https://misp.local
+    api_key: ${MISP_API_KEY}
+    ssl: true
+    sharing_group: 1
+    publish: false
+  elastic:
+    enabled: false
+    hosts:
+      - http://localhost:9200
+    api_key: ${ELASTIC_API_KEY}
+    indices:
+      - logs-*
+  splunk:
+    enabled: false
+    host: localhost
+    port: 8089
+    username: ${SPLUNK_USERNAME}
+    password: ${SPLUNK_PASSWORD}
+  wazuh:
+    enabled: false
+    url: https://wazuh-manager:55000
+    api_key: ${WAZUH_API_KEY}
+  opencti:
+    enabled: false
+    url: https://opencti.local
+    api_key: ${OPENCTI_API_KEY}
+  webhook:
+    enabled: false
+    url: http://soar.local/webhook
+    headers:
+      Authorization: "Bearer ${WEBHOOK_TOKEN}"
+
+store:
+  path: ~/.trace-verify/db.sqlite
+  ttl_days: 30
+
+output:
+  default_format: text
+  colorize: true
+  max_evidence_lines: 50

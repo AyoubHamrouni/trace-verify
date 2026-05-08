@@ -1,0 +1,17 @@
+name: sudo_escalation
+description: Detect privilege escalation via sudo command execution
+mitre_id: T1548
+confidence: high
+sources:
+  - auth.log
+  - secure
+triggers:
+  - event_type: sudo_command
+aggregation:
+  group_by: user
+  threshold: 1
+  time_window: 60
+suppression: []
+response:
+  - tag: privilege_escalation
+  - set_severity: medium

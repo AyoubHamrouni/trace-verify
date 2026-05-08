@@ -1,0 +1,30 @@
+name: binary_in_temp
+description: Detect executables running from temporary directories
+mitre_id: T1036
+confidence: medium
+sources:
+  - audit.log
+  - evtx
+triggers:
+  - pattern: "/tmp/"
+    field: file_path
+  - pattern: "/dev/shm/"
+    field: file_path
+  - pattern: "%TEMP%"
+    field: file_path
+  - pattern: "%TMP%"
+    field: file_path
+aggregation:
+  group_by: user
+  threshold: 1
+  time_window: 60
+suppression:
+  - pattern: "installer"
+    field: command
+    condition: count < 3
+  - pattern: "setup"
+    field: command
+    condition: count < 3
+response:
+  - tag: binary_in_temp
+  - set_severity: medium

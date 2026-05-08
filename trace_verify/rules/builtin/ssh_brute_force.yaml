@@ -1,0 +1,27 @@
+name: ssh_brute_force
+description: Detect SSH brute force via multiple failed logins from a single source IP
+mitre_id: T1110
+confidence: high
+sources:
+  - auth.log
+  - secure
+triggers:
+  - event_type: ssh_failed_login
+  - pattern: "Failed password for"
+    field: raw
+  - pattern: "authentication failure"
+    field: raw
+aggregation:
+  group_by: src_ip
+  threshold: 5
+  time_window: 300
+suppression:
+  - pattern: "Failed password for invalid user"
+    field: raw
+    condition: count < 3
+  - pattern: "Connection closed by authenticating user"
+    field: raw
+    condition: count < 3
+response:
+  - tag: auth_brute_force
+  - set_severity: medium

@@ -1,0 +1,23 @@
+name: reverse_shell_detected
+description: Detect common reverse shell patterns in process logs and commands
+mitre_id: T1059
+confidence: high
+sources:
+  - auth.log
+  - audit.log
+triggers:
+  - pattern: "bash -i"
+    field: raw
+  - pattern: "/dev/tcp/"
+    field: raw
+  - pattern: "sh -i"
+    field: raw
+  - pattern: "exec 5<>/dev/tcp"
+    field: raw
+  - pattern: "socat"
+    field: raw
+aggregation: {}
+suppression: []
+response:
+  - tag: reverse_shell
+  - set_severity: high

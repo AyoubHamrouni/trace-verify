@@ -1,0 +1,19 @@
+name: kerberoasting
+description: Detect potential Kerberoasting attacks via abnormal TGS request patterns
+mitre_id: T1558
+confidence: medium
+sources:
+  - evtx
+triggers:
+  - pattern: "kerberos_service_ticket_requested"
+    field: event_type
+  - pattern: "kerberos_tgt_requested"
+    field: event_type
+aggregation:
+  group_by: user
+  threshold: 10
+  time_window: 300
+suppression: []
+response:
+  - tag: kerberoasting
+  - set_severity: high

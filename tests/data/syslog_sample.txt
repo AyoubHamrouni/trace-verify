@@ -1,0 +1,4 @@
+May 15 08:15:01 server CRON[1300]: (root) CMD (/usr/bin/apt-get update)
+May 15 08:16:00 server sshd[1305]: Failed password for root from 10.0.0.99 port 22 ssh2
+May 15 08:17:00 server kernel: [12345] Something logged
+May 15 08:18:00 server named[1310]: client 192.168.1.1#53: query: example.com IN A
